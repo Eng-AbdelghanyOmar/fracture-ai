@@ -16,6 +16,13 @@ FractureAI demonstrates a complete medical imaging workflow—taking an orthoped
 
 ---
 
+## Dataset
+
+- **Source:** **FracAtlas** (*A Dataset for Fracture Classification, Localization and Segmentation of Musculoskeletal Radiographs*, Abedeen et al., *Scientific Data*, 2023) — a publicly available musculoskeletal X-ray dataset with bounding-box and segmentation annotations for bone fractures.
+- **Training Configuration:** **Ultralytics YOLO11** trained at `640×640` resolution for `100` epochs (`models/best.pt`).
+
+---
+
 ## System Architecture
 
 ```text
@@ -50,7 +57,7 @@ FractureAI demonstrates a complete medical imaging workflow—taking an orthoped
 
 ## Disclaimer
 
-> **Clinical Note:** This project is a proof-of-capability research prototype built on a public dataset and is intended for educational and demonstration purposes only—not for standalone clinical diagnosis.
+> **Research & Clinical Disclaimer:** FractureAI is a **research prototype** built on a public dataset and is **not an approved or certified medical device**. It is intended strictly for educational, research, and demonstration purposes—not for standalone clinical diagnosis or patient care decisions. All AI-generated detections and reports **require review and verification by a qualified physician or medical specialist**.
 
 ---
 
@@ -58,4 +65,5 @@ FractureAI demonstrates a complete medical imaging workflow—taking an orthoped
 
 **Abdelghany Omar**  
 IT & Data Center Manager | M.Sc. Researcher in AI & Information Security | Healthcare AI  
-- [LinkedIn](https://www.linkedin.com/in/abdelghany-omar) | [GitHub](https://github.com/Eng-AbdelghanyOmar)
+
+[LinkedIn](https://www.linkedin.com/in/abdelghany-omar) | [GitHub](https://github.com/Eng-AbdelghanyOmar)
