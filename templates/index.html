@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>FractureAI - كشف الكسور</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 960px; margin: 30px auto; padding: 0 16px; }
+    form.box { border: 1px solid #ddd; padding: 16px; border-radius: 8px; margin-bottom: 24px; }
+    input, button { padding: 8px 12px; margin: 6px 0; }
+    table { width: 100%; border-collapse: collapse; margin-top: 12px; }
+    th, td { border: 1px solid #ddd; padding: 8px; text-align: right; }
+  </style>
+</head>
+<body>
+  <h2>نظام فحص كسور العظام (FractureAI)</h2>
+
+  <form class="box" method="POST" enctype="multipart/form-data">
+    <h3>فحص صورة أشعة جديدة</h3>
+    <div>
+      <label>رقم المريض (Patient ID):</label><br />
+      <input type="text" name="patient_id" required />
+    </div>
+    <div>
+      <label>رقم التقرير (اختياري - Report ID):</label><br />
+      <input type="text" name="report_id" />
+    </div>
+    <div>
+      <label>صورة الأشعة (JPG / JPEG / PNG):</label><br />
+      <input type="file" name="xray_image" accept=".jpg,.jpeg,.png" required />
+    </div>
+    <button type="submit">تحليل الصورة وحفظ التقرير</button>
+  </form>
+
+  <form method="GET">
+    <input type="text" name="q" value="{{ query }}" placeholder="ابحث برقم المريض أو رقم التقرير..." />
+    <button type="submit">بحث</button>
+  </form>
+
+  <table>
+    <thead>
+      <tr>
+        <th>رقم التقرير</th>
+        <th>رقم المريض</th>
+        <th>النتيجة</th>
+        <th>أعلى ثقة</th>
+        <th>التاريخ</th>
+        <th>التفاصيل</th>
+      </tr>
+    </thead>
+    <tbody>
+      {% for r in records %}
+      <tr>
+        <td>{{ r["report_id"] }}</td>
+        <td>{{ r["patient_id"] }}</td>
+        <td>{{ "كسر محتمل" if r["fracture_detected"] else "لا يوجد كسر مرصود" }}</td>
+        <td>{{ r["max_confidence"] }}</td>
+        <td>{{ r["created_at"] }}</td>
+        <td><a href="{{ url_for('view_report', report_id=r['report_id']) }}">عرض</a></td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</body>
+</html>
