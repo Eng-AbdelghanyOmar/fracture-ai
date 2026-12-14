@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <title>تقرير الفحص - {{ record["report_id"] }}</title>
+  <style>
+    body { font-family: Arial, sans-serif; max-width: 1000px; margin: 30px auto; padding: 0 16px; }
+    .grid { display: flex; gap: 20px; flex-wrap: wrap; }
+    .card { flex: 1; min-width: 300px; border: 1px solid #ddd; padding: 12px; border-radius: 8px; }
+    img { max-width: 100%; height: auto; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <a href="{{ url_for('index') }}">← العودة للرئيسية</a>
+  <h2>تقرير رقم: {{ record["report_id"] }}</h2>
+  <p><strong>رقم المريض:</strong> {{ record["patient_id"] }}</p>
+  <p><strong>الحالة:</strong> {{ "تم رصد كسر محتمل" if record["fracture_detected"] else "لم يتم رصد كسر" }}</p>
+  <p><strong>أعلى درجة ثقة:</strong> {{ record["max_confidence"] }}</p>
+  <p><strong>التفاصيل (JSON):</strong> {{ record["detections_json"] }}</p>
+
+  <div class="grid">
+    <div class="card">
+      <h3>الصورة الأصلية</h3>
+      <img src="{{ url_for('uploaded_file', filename=record['image_filename']) }}" alt="Original X-ray" />
+    </div>
+    <div class="card">
+      <h3>الصورة بعد التحليل (Bounding Boxes)</h3>
+      <img src="{{ url_for('output_file', filename=record['annotated_filename']) }}" alt="Annotated X-ray" />
+    </div>
+  </div>
+</body>
+</html>
