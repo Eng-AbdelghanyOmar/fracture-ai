@@ -9,4 +9,4 @@ class Config:
     REPORTS_FOLDER = os.path.join(BASE_DIR, "reports")
     ALLOWED_EXTENSIONS = {"png", "jpg", "jpeg"}
     CONF_THRESHOLD = 0.25
-    SECRET_KEY = os.environ.get("SECRET_KEY", "fracture-ai-secret-key")
+    SECRET_KEY = os.environ.get("SECRET_KEY", os.urandom(24))
